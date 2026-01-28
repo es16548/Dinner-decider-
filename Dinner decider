@@ -1,0 +1,34 @@
+
+##Dinner decider
+import random
+#list 
+healthy_meat_opt = ["chicken and vegetable rice", "salmon en crute", "chicken and lentils"]
+healthy_no_meat_opt=["chickpea salad", "chickpea curry", "spicy tofu and rice"]
+comfort_meat_opt = ["lasagne", "sausage and mash", "chicken alfredo"]
+comfort_no_meat_opt = ["mac n cheese", "jacket potato with beans", "cheesy chips"]
+no_answer = "okay, nevermind"
+
+decide_again = "yes"
+
+while decide_again.lower() == "yes":
+    dinner_question = input("Do you need help deciding what to have for dinner?")
+    if dinner_question.lower() == "yes":
+        comforting_or_healthy = input("Do you fancy something comforting or healthy?")
+        #healthy code   
+        if comforting_or_healthy.lower() == "healthy":
+            healthy_meat_q = input("Do you eat meat?")
+            if healthy_meat_q.lower() == "yes" :
+                print ("Here are your meal options :" + str(healthy_meat_opt))
+            else:
+              print ("Here are your meal options :" + str(healthy_no_meat_opt))
+        #comforting code    
+        elif comforting_or_healthy.lower()  == "comforting":
+            comforting_meat_q = input("Do you eat meat?")
+            if comforting_meat_q == "yes":
+                print ("Here are your meal options:" + str(comfort_meat_opt))
+            else:
+              print ("Here are your meal options :" + str(comfort_no_meat_opt))
+    elif dinner_question.lower() == "no":
+        print no_answer
+
+    decide_again = input("do you want to decide again?")
